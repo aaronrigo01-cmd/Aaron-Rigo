@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffe6f0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  padding: 40px;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  color: #ff4d88;
+  font-size: 40px;
+}
+
+p {
+  font-size: 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+img {
+  width: 260px;
+  border-radius: 20px;
+  margin: 25px 0;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin: 15px;
+}
+
+#nextBtn, #yesBtn {
+  background: #ff4d88;
+  color: white;
+}
+
+#noBtn {
+  background: #ccc;
+  position: absolute;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); }
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC (autoplay) -->
+<audio id="bgm" src="music.mp3" autoplay loop></audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Happy 9 Month Anniversary 💕</h1>
+
+  <img src="photo.jpg" alt="Us 💖">
+
+  <p>
+    I know this last month has been really hard  
+    and things do feel overwhelming right now.  
+    But things will get better with time 
+    and we’ll get through this <b>TOGETHERRRR</b> 🤍
+  </p>
+
+  <br>
+  <button id="nextBtn">Click here 💗</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>I know I am late…</h1>
+  <p>but will you be MY Valentine 👉👈 🎀</p>
+
+  <br>
+  <button id="yesBtn">YES 💖</button>
+  <button id="noBtn">NO 😶</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Awwwieee I knew you would say YESSSSSS!!!!! 💘</h1>
+  <p style="font-size:30px; margin-top:15px;">
+    I LOVE YOUUUU UMMAAAAA 💕
+  </p>
+  <p style="font-size:16px; opacity:0.8; margin-top:10px;">
+    (this took a lot of time so you better be impressed)
+  </p>
+</div>
+
+<script>
+const nextBtn = document.getElementById("nextBtn");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const page3 = document.getElementById("page3");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const bgm = document.getElementById("bgm");
+
+let yesSize = 18;
+
+// Force music play on load (browser-safe)
+window.addEventListener("click", () => bgm.play(), { once: true });
+
+nextBtn.onclick = () => {
+  page1.classList.remove("active");
+  page2.classList.add("active");
+};
+
+// No button runs away + Yes grows
+noBtn.onmouseover = () => {
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  yesSize += 6;
+  yesBtn.style.fontSize = yesSize + "px";
+};
+
+// Yes clicked
+yesBtn.onclick = () => {
+  page2.classList.remove("active");
+  page3.classList.add("active");
+  launchConfetti();
+  heartBurst();
+};
+
+// Continuous floating hearts
+setInterval(() => {
+  createHeart();
+}, 400);
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Extra hearts on YES page
+function heartBurst() {
+  for (let i = 0; i < 40; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+// Confetti
+function launchConfetti() {
+  for (let i = 0; i < 180; i++) {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.backgroundColor =
+      ["#ff4d88", "#ffd1dc", "#fff"][Math.floor(Math.random() * 3)];
+    confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>
